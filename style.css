@@ -1,0 +1,1779 @@
+/* Színek: itt tudod a legegyszerűbben átszabni a kinézetet.
+   A témát a megjelenes.js állítja be (data-tema="feher" vagy "fekete"). */
+
+/* Fehér téma: fekete szöveg, egyetlen zöld kiemelőszín, ezüstös üveg */
+:root {
+  color-scheme: light;
+  --hatter: #f3f5f6;
+  --hatter-atmenet: linear-gradient(180deg, #ffffff, #e9edef);
+  --fejlec: linear-gradient(180deg, #ffffff, #fbfdfc 20%, #f3f8f6 40%, #e8f2ed 60%, #dbeae3 80%, #cee3d9);
+  --ragyogas: 47 200 130;
+  --fejlec-feny: 47 181 124; /* a pulzáló fény színe */
+  --csik: rgb(8 60 36 / 0.22); /* a fejléc alatti csík: egyszerű árnyék */
+  --kartya: #ffffff;
+  --panel: linear-gradient(165deg, #ffffff, rgb(255 255 255 / 0.78) 45%, rgb(240 244 246 / 0.86)); /* kártyák */
+  --belso: rgb(255 255 255 / 0.62); /* kártyák az ablakon belül */
+  --folyekony: radial-gradient(120% 90% at 12% -20%, #ffffff, transparent 55%), linear-gradient(160deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5) 55%, rgb(236 246 241 / 0.72));
+  --folyekony-szuro: blur(16px) saturate(190%) brightness(1.15);
+  --folyekony-perem: inset 0 1.5px 1px #ffffff, inset 1.5px 0 1px rgb(255 255 255 / 0.8), inset 0 -10px 16px -10px rgb(8 133 74 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.6), 0 0 0 0.5px rgb(40 60 70 / 0.22), 0 10px 26px rgb(40 60 70 / 0.16);
+  --szoveg: #000000;
+  --figyelem: #a83232; /* gyanús levél, hibaüzenet */
+  --halvany: #4a4a4a;
+  --vonal: #d3d9dc;
+  --kiemelo: #08854a;
+  --kitoltes: linear-gradient(180deg, #08854a, #066b3b); /* kitöltött gombok */
+  --kiemelon: #ffffff; /* szöveg a kiemelőszínen */
+  --veszely: #c62828; /* törlés */
+  --gomb-halvany: linear-gradient(180deg, rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.08));
+  --sav-hatter: linear-gradient(180deg, rgb(0 0 0 / 0.03), rgb(0 0 0 / 0.1));
+  --folyadek: linear-gradient(180deg, #5cc495, #08854a); /* a heti kapszulák töltése */
+  --perem: inset 0 0 0 1px rgb(255 255 255 / 0.9), inset 0 -10px 18px -12px rgb(60 80 90 / 0.22), 0 6px 18px rgb(40 60 70 / 0.08);
+  --kapszula: 255 255 255; /* a háttér üvegkapszuláinak fénye és pereme */
+  --kapszula-arnyek: rgb(120 140 150 / 0.2);
+  --kapszula-perem: rgb(120 140 150 / 0.35);
+  --uveg: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.62) 45%, rgb(255 255 255 / 0.78));
+  --uveg-perem: inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 2px 3px 4px -2px #ffffff, inset -2px -3px 4px -2px #ffffff, inset 0 -8px 14px -8px rgb(0 0 0 / 0.14), 0 0 0 0.5px rgb(0 0 0 / 0.14), 0 10px 28px rgb(0 0 0 / 0.2);
+  --uveg-szoveg: #000000;
+  --uveg-kiemelt: #08693b;
+}
+
+/* Fekete téma: sötét grafit, ezüstös fénnyel; fehér szöveg, fehér gombok */
+:root[data-tema="fekete"] {
+  color-scheme: dark;
+  --hatter: #12171a;
+  --hatter-atmenet: linear-gradient(180deg, #20282d, #12171a 55%, #181e22);
+  --fejlec: linear-gradient(180deg, #0e1317, #11171b 20%, #172025 40%, #1f2a30 60%, #29353d 80%, #333f48);
+  --ragyogas: 190 228 255;
+  --fejlec-feny: 132 188 222;
+  --csik: rgb(255 255 255 / 0.24);
+  --kartya: #1b2226;
+  --panel: linear-gradient(165deg, rgb(84 98 106 / 0.82), rgb(38 47 53 / 0.9) 36%, rgb(22 28 32 / 0.92));
+  --belso: rgb(190 212 224 / 0.11);
+  --folyekony: radial-gradient(120% 90% at 12% -20%, rgb(255 255 255 / 0.3), transparent 55%), linear-gradient(160deg, rgb(70 86 96 / 0.42), rgb(16 21 25 / 0.55) 50%, rgb(44 56 64 / 0.5));
+  --folyekony-szuro: blur(16px) saturate(190%) brightness(1.25);
+  --folyekony-perem: inset 0 1.5px 1px rgb(255 255 255 / 0.6), inset 1.5px 0 1px rgb(255 255 255 / 0.28), inset -1px -1.5px 1px rgb(255 255 255 / 0.32), inset 0 -14px 18px -12px rgb(200 225 238 / 0.3), 0 12px 28px rgb(0 0 0 / 0.42);
+  --szoveg: #ffffff;
+  --figyelem: #ffb0a6;
+  --halvany: #c5ced3;
+  --vonal: rgb(214 228 235 / 0.24);
+  --kiemelo: #ffffff;
+  --kitoltes: linear-gradient(180deg, #ffffff, #dfe6ea 45%, #a9b6bd);
+  --kiemelon: #0d1114;
+  --veszely: #ffffff;
+  --gomb-halvany: linear-gradient(180deg, #f4f7f8, #b7c2c8);
+  --sav-hatter: linear-gradient(180deg, rgb(200 216 224 / 0.2), rgb(6 9 11 / 0.6) 60%);
+  --folyadek: linear-gradient(180deg, #f6fafc, #84949d);
+  --perem: inset 1px -1px 1px rgb(255 255 255 / 0.3), inset -1px 1px 1px rgb(255 255 255 / 0.14), 0 10px 26px rgb(0 0 0 / 0.3);
+  --kapszula: 200 216 224;
+  --kapszula-arnyek: rgb(4 6 8 / 0.5);
+  --kapszula-perem: rgb(226 238 244 / 0.5);
+  --uveg: linear-gradient(180deg, rgb(128 145 154 / 0.62), rgb(32 40 45 / 0.72) 50%, rgb(20 26 30 / 0.8));
+  --uveg-perem: inset 1.5px -1.5px 1px rgb(255 255 255 / 0.55), inset -1px 1px 1px rgb(255 255 255 / 0.35), 0 12px 30px rgb(0 0 0 / 0.45);
+  --uveg-szoveg: #ffffff;
+  --uveg-kiemelt: #0d1114;
+}
+
+/* Saját kép fölött sötétebb az üveg, hogy világos képen is olvasható legyen a fehér szöveg */
+:root.van-kep[data-tema="fekete"] {
+  --folyekony-szuro: blur(16px) saturate(190%) brightness(0.62);
+}
+
+/* Alapok */
+html {
+  background: var(--hatter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  color: var(--szoveg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 12px calc(92px + env(safe-area-inset-bottom)); /* alul hely a lebegő gombnak */
+}
+
+/* Telefonon egymás alatt: naptár, teendők, levelek, hírek */
+#oldalsav {
+  display: contents;
+}
+
+#tartalom { order: 1; }
+#levelek { order: 2; }
+#hirek { order: 3; }
+
+/* Széles képernyőn (számítógép, fekvő táblagép) a teendők balra, a többi jobbra kerül */
+@media (min-width: 860px) {
+  main {
+    grid-template-columns: minmax(0, 396px) 344px;
+    grid-template-rows: auto auto 1fr;
+    justify-content: space-between;
+    max-width: none;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  #most {
+    grid-column: 1 / -1;
+  }
+
+  #tartalom {
+    grid-row: 2 / 4;
+  }
+
+  #oldalsav {
+    display: grid;
+    gap: 14px;
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  #hirek {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+/* Ha van elég hely, a dátum és a hírek a két oszlop közé, középre kerülnek */
+@media (min-width: 1200px) {
+  main {
+    grid-template-columns: 396px minmax(0, 1fr) 396px; /* egyforma szélek, így a közepe tényleg középen van */
+    grid-template-rows: auto 1fr;
+  }
+
+  #most {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #tartalom {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  #oldalsav {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    justify-self: end;
+    width: 344px;
+  }
+
+  #hirek {
+    grid-column: 2;
+    justify-self: center;
+    grid-row: 2;
+    width: 100%;
+    max-width: 480px;
+  }
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--kiemelo);
+  outline-offset: 2px;
+}
+
+/* Fejléc: mindig felül marad, alatta egy árnyékcsík */
+#fejlec {
+  isolation: isolate; /* a fény a logó mögött, de a háttér előtt marad */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
+  background: var(--fejlec);
+}
+
+/* Pulzálás: az egész fejléc egyszerre felvillan, majd gyorsan elhalványul, mint egy szívverés.
+   Másodpercenként egynél többször ne villanjon, mert a gyors villogás rosszullétet okozhat. */
+#fejlec-feny {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(80% 170% at 50% 50%, rgb(var(--fejlec-feny)), rgb(var(--fejlec-feny) / 0.6));
+  animation: pulzal 1.5s ease-out infinite;
+}
+
+@keyframes pulzal {
+  0%, 100% { opacity: 0; }
+  14% { opacity: 1; }
+  70% { opacity: 0; }
+}
+
+/* A logó együtt dobban a fénnyel */
+#logo {
+  transform-origin: left center;
+  animation: dobban 1.5s ease-out infinite;
+}
+
+@keyframes dobban {
+  0%, 70%, 100% { transform: scale(1); }
+  14% { transform: scale(1.045); }
+}
+
+/* A fejléc alsó széle: álló csík, nem része a pulzálásnak */
+#fejlec-csik {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(var(--csik), transparent);
+  pointer-events: none; /* a csíkon át is lehet koppintani */
+}
+
+/* Dátum és óra */
+#most {
+  color: var(--hatter-szoveg, var(--szoveg)); /* saját háttérszínen is olvasható */
+  text-align: center;
+}
+
+.van-kep #most {
+  text-shadow: 0 0 10px var(--hatter), 0 1px 4px var(--hatter); /* bármilyen képen olvasható */
+}
+
+#datum {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+#ora {
+  display: block;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A "Mekly" aláírás: az --iras 0-ról 1-re nő, és közben a betűk sorban kirajzolódnak.
+   Kikapcsolt animációknál az --iras 1, vagyis a teljes szó látszik. */
+@property --iras {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+#alairas {
+  flex: none;
+  align-self: flex-end;
+  width: 58px;
+  margin: 0 auto 2px 0; /* a logó mellett marad, a gomb pedig jobbra kerül */
+  overflow: visible;
+  fill: none;
+  stroke: var(--logo, var(--kiemelo));
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: alairas 18s linear infinite;
+}
+
+#alairas path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: clamp(0, 1.05 - (var(--iras) - var(--kezd)) / var(--hossz) * 1.05, 1.05);
+}
+
+/* Kiírja, sokáig áll, majd elhalványul és újrakezdi */
+@keyframes alairas {
+  0% { --iras: 0; opacity: 1; }
+  24%, 94% { --iras: 1; opacity: 1; }
+  99% { --iras: 1; opacity: 0; }
+  100% { --iras: 0; opacity: 0; }
+}
+
+#logo {
+  overflow: visible;
+  filter: drop-shadow(0 0 3px rgb(var(--ragyogas) / 0.75)) drop-shadow(0 0 11px rgb(var(--ragyogas) / 0.6)); /* ragyogás */
+  display: block;
+  height: 62px;
+  min-width: 0;
+  margin: -2px 0;
+  fill: var(--logo, var(--kiemelo));
+  stroke: var(--logo, var(--kiemelo)); /* kicsit vastagítja a vékony kézírást */
+  stroke-width: 1.8;
+}
+
+/* Mac-es ablakok folyékony üvegből: elmossák és élénkítik a hátteret, a szélükön megtörik a fény */
+.ablak {
+  border-radius: 18px;
+  background: var(--folyekony);
+  box-shadow: var(--folyekony-perem);
+  -webkit-backdrop-filter: var(--folyekony-szuro);
+  backdrop-filter: var(--folyekony-szuro);
+}
+
+.ablak-fej {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 80px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ablak-test {
+  padding: 0 10px 10px;
+}
+
+.ablak-fej[aria-expanded="false"] + .ablak-test {
+  display: none;
+}
+
+/* A három lámpa */
+.lampak {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ablak-fej .lampak {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+}
+
+.lampak i,
+.lampak button {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.25);
+}
+
+.lampak :nth-child(2) { background: #febc2e; }
+.lampak :nth-child(3) { background: #28c840; }
+
+/* A piros lámpa körül is érzékeli a koppintást */
+.lampak button {
+  z-index: 1;
+}
+
+.lampak button::after {
+  content: "";
+  position: absolute;
+  inset: -16px;
+}
+
+/* A felugró ablakok fejléce */
+dialog > .lampak {
+  margin-bottom: 14px;
+}
+
+/* Kártyák az ablakon belül */
+#osszesito,
+#hangulat-valasz,
+.kartya {
+  background: var(--belso);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0 0 0.5px var(--vonal);
+}
+
+/* Felső panel */
+#osszesito {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 10px 14px;
+  border-radius: 13px;
+}
+
+#panel-szovegek {
+  flex: 1;
+  min-width: 0;
+}
+
+#panel-uzenet {
+  color: var(--halvany);
+  font-size: 13px;
+}
+
+#datum::first-letter {
+  text-transform: uppercase;
+}
+
+#panel-uzenet {
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+/* Haladásgyűrű */
+#gyuru {
+  position: relative;
+  flex: none;
+  width: 58px;
+  height: 58px;
+}
+
+#gyuru svg {
+  display: block;
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.gyuru-sav {
+  stroke: var(--vonal);
+}
+
+#gyuru-iv {
+  stroke: var(--kiemelo);
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 0.6s ease-out;
+}
+
+#gyuru-szam {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* Ha minden kész, a gyűrű megtelik színnel */
+.minden-kesz #gyuru svg {
+  border-radius: 50%;
+  background: var(--kitoltes);
+}
+
+.minden-kesz .gyuru-sav {
+  stroke: transparent;
+}
+
+.minden-kesz #gyuru-szam {
+  color: var(--kiemelon);
+}
+
+/* Konfetti, ha minden kész */
+.konfetti {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.konfetti span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--kitoltes);
+  opacity: 0;
+  animation: szetpattan 0.8s ease-out;
+}
+
+.konfetti span:nth-child(odd) {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--halvany);
+}
+
+@keyframes szetpattan {
+  from { opacity: 1; transform: translate(0, 0); }
+  to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(200deg); }
+}
+
+/* A saját háttérkép. A ráhúzott halvány réteg miatt marad olvasható a szöveg. */
+#hatter {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+  overflow: hidden;
+  background: var(--hatter-atmenet) center / cover;
+}
+
+/* Az egymásra csúszó üvegkapszulák: balról jobbra egyre több fény esik rájuk */
+#hatter i {
+  flex: 1;
+  height: 72%;
+  margin: 0 -2.5%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--kapszula) / var(--feny)),
+    rgb(var(--kapszula) / calc(var(--feny) * 0.7)) var(--meddig),
+    var(--kapszula-arnyek) calc(var(--meddig) + 28%)
+  );
+  box-shadow:
+    inset 1.5px -1.5px 1px var(--kapszula-perem),
+    inset -1px 1px 1px var(--kapszula-perem),
+    inset 8px 0 12px -8px var(--kapszula-perem);
+}
+
+#hatter i:nth-child(1) { --feny: 0.1; --meddig: 8%; }
+#hatter i:nth-child(2) { --feny: 0.14; --meddig: 16%; }
+#hatter i:nth-child(3) { --feny: 0.18; --meddig: 26%; }
+#hatter i:nth-child(4) { --feny: 0.23; --meddig: 36%; }
+#hatter i:nth-child(5) { --feny: 0.28; --meddig: 46%; }
+
+.van-kep #hatter i {
+  display: none;
+}
+
+/* Folyékony üveg: alig színezett, elmossa és élénkíti a mögötte lévőt,
+   a peremén pedig körben megtörik a fény */
+.uveg {
+  border: 0;
+  background: var(--uveg);
+  -webkit-backdrop-filter: blur(9px) saturate(190%);
+  backdrop-filter: blur(9px) saturate(190%);
+  color: var(--uveg-szoveg);
+  box-shadow: var(--uveg-perem);
+}
+
+#uj-elem {
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+#uj-elem:active {
+  transform: translateX(-50%) scale(1.06);
+}
+
+/* Ha a telefonon az áttetszőség csökkentése be van kapcsolva */
+@media (prefers-reduced-transparency: reduce) {
+  .uveg {
+    background: var(--kartya);
+  }
+}
+
+.ikon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Lebegő gomb alul */
+#uj-elem {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 16px 0 13px;
+  border-radius: 14px;
+  color: var(--uveg-kiemelt);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Fogaskerék a jobb alsó sarokban */
+#beallitas {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 14px;
+}
+
+#beallitas .ikon {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.7;
+  transition: rotate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+#beallitas:hover .ikon,
+#beallitas:active .ikon {
+  rotate: 60deg;
+}
+
+#uj-elem .ikon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Széles képernyőn a teendők oszlopa alatt van középen */
+@media (min-width: 860px) {
+  #uj-elem {
+    left: 214px;
+  }
+}
+
+[data-tema="fekete"] #uj-elem {
+  background: var(--kitoltes);
+}
+
+/* Gombok */
+.gomb {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 1px solid var(--vonal);
+  border-radius: 999px;
+  background: var(--kartya);
+  font-weight: 600;
+}
+
+.gomb:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Fő gomb: kitöltött kiemelőszín */
+.gomb.telt {
+  border-color: var(--kiemelo);
+  background: var(--kitoltes);
+  color: var(--kiemelon);
+}
+
+.gomb.torlo {
+  color: var(--veszely);
+}
+
+/* A fekete témában minden gomb fehér, kivéve a mellékes gombokat (Mégse, Kész) */
+[data-tema="fekete"] .gomb:not(.mellek) {
+  border-color: transparent;
+  background: var(--kitoltes);
+  color: var(--kiemelon);
+}
+
+/* Üres állapot */
+#ures {
+  padding: 22px 12px;
+  text-align: center;
+}
+
+#ures p {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+/* Teendőkártyák */
+#lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kartya {
+  margin-bottom: 8px;
+  padding: 7px 10px 10px;
+  border-radius: 13px;
+}
+
+.kartya-fej {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nev {
+  flex: 1;
+  min-width: 0;
+  padding-left: 4px;
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.menu-gomb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* Mérhető teendő: százalék, állás és a folyadékkal telő kapszula */
+.mero-szamok {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 6px;
+}
+
+.mero-szazalek {
+  color: var(--kiemelo);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mero-allas {
+  color: var(--halvany);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mero-sav {
+  position: relative;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--sav-hatter);
+  overflow: hidden;
+}
+
+.mero-sav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow:
+    inset 1.5px -1.5px 1px var(--kapszula-perem),
+    inset -1px 1px 1px var(--kapszula-perem);
+}
+
+.mero-toltes {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--folyadek);
+  transition: width 0.7s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+
+/* Lassan végigúszó csillanás a folyadékon */
+.mero-toltes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  animation: csillan 5s ease-in-out infinite;
+}
+
+@keyframes csillan {
+  from { transform: translateX(-100%); }
+  60%, to { transform: translateX(100%); }
+}
+
+/* Kisebb gombok a kártyákon. Láthatóan kicsik, de a ::after miatt körülöttük is
+   érzékelik a koppintást (44 képpont magasan), így ujjal sem nehéz eltalálni őket. */
+.halvany-gomb::after,
+.kartya .menu-gomb::after,
+#hangulat-gombok button::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.kartya .menu-gomb::after,
+#hangulat-gombok button::after {
+  inset: -6px;
+}
+
+.halvany-gomb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gomb-halvany);
+  color: var(--gomb-szoveg, #000000);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.halvany-gomb .ikon {
+  width: 17px;
+  height: 17px;
+}
+
+.kartya-gombok {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.kartya-gombok .halvany-gomb {
+  flex: 1 1 auto;
+  padding: 0 10px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.idozito-gomb.fut {
+  background: var(--kitoltes);
+  color: var(--kiemelon);
+}
+
+/* Hangulat és energia */
+#hangulat {
+  padding: 10px 12px 12px;
+}
+
+#hangulat h2 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  text-align: center;
+}
+
+#hangulat-gombok {
+  display: flex;
+  justify-content: space-between;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+#hangulat-gombok button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gomb-halvany);
+  color: var(--gomb-szoveg, #000000);
+}
+
+#hangulat-gombok button:active {
+  background: var(--kitoltes);
+  color: var(--kiemelon);
+}
+
+#hangulat-gombok .ikon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.7;
+}
+
+#hangulat-valasz {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 13px;
+}
+
+#hangulat-valasz p {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+#hangulat-valasz .ikon {
+  width: 26px;
+  height: 26px;
+  color: var(--kiemelo);
+  stroke-width: 1.7;
+}
+
+/* Naptár */
+
+.lapozo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+#naptar-honap {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.naptar-fej,
+#naptar-racs {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.naptar-fej {
+  color: var(--halvany);
+  font-size: 12px;
+}
+
+.naptar-nap {
+  position: relative;
+  justify-self: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 15px;
+}
+
+.naptar-nap.elmult {
+  color: var(--halvany);
+}
+
+.naptar-nap.mai {
+  background: var(--kitoltes);
+  color: var(--kiemelon);
+  font-weight: 700;
+}
+
+/* Kis zászló azon a napon, amelyikre van program */
+.naptar-nap .ikon {
+  position: absolute;
+  bottom: 2px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.5;
+  fill: currentColor;
+}
+
+.naptar-nap:has(.ikon) {
+  padding-bottom: 10px;
+  font-weight: 700;
+}
+
+.naptar-nap:not(.mai) .ikon {
+  color: var(--kiemelo);
+}
+
+#naptar-ma {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 4px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#naptar-ma .ikon {
+  width: 18px;
+  height: 18px;
+  color: var(--kiemelo);
+}
+
+#program-datum::first-letter {
+  text-transform: uppercase;
+}
+
+#program-ures {
+  color: var(--halvany);
+  font-size: 14px;
+}
+
+#program-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#program-lista li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--vonal);
+}
+
+#program-lista .ikon {
+  width: 18px;
+  height: 18px;
+}
+
+.program-ido:empty {
+  display: none;
+}
+
+.program-nev {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#program-urlap {
+  margin-top: 14px;
+}
+
+#program-urlap .ablak-gombok {
+  align-items: center;
+  margin-top: 6px;
+}
+
+#program-urlap #program-ido {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.teljes {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Fókusz időzítő */
+#idozito-cim {
+  text-align: center;
+}
+
+#idozito-gyuru {
+  position: relative;
+  width: 220px;
+  margin: 0 auto 20px;
+}
+
+#idozito-gyuru svg {
+  display: block;
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+#idozito-iv {
+  stroke: var(--kiemelo);
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+#idozito-ido {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 52px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Menügomb a kártyákon és a feladatokon */
+.menu-gomb {
+  border: 0;
+  background: var(--gomb-halvany);
+  color: var(--gomb-szoveg, #000000);
+}
+
+.menu-gomb .ikon {
+  display: block;
+  margin: auto;
+  stroke-width: 3;
+}
+
+.kartya .menu-gomb {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+.kartya .menu-gomb .ikon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Feladatok */
+.feladat {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 10px 1px 4px;
+}
+
+.feladat-pipa {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.feladat-pipa span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--kiemelo);
+  border-radius: 50%;
+  color: transparent;
+}
+
+.feladat-pipa .ikon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 3;
+}
+
+.feladat.kesz span {
+  background: var(--kitoltes);
+  color: var(--kiemelon);
+}
+
+.feladat.kesz .nev {
+  color: var(--halvany);
+  text-decoration: line-through;
+}
+
+#keszek-torlese {
+  width: 100%;
+}
+
+/* Párbeszédablakok */
+dialog {
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: 14px 18px 18px;
+  border: 1px solid var(--vonal);
+  border-radius: 18px;
+  background: var(--panel), var(--kartya);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.45), 0 0 0 0.5px rgb(0 0 0 / 0.4);
+  color: var(--szoveg);
+}
+
+dialog:focus {
+  outline: none;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.35);
+}
+
+dialog h2,
+#kerdes-szoveg {
+  margin-bottom: 16px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+#kerdes-szoveg {
+  font-size: 17px;
+}
+
+#nev-mezo,
+#perc-mezo,
+#program-mezo,
+#program-ido,
+#mennyiseg-mezo,
+#mero-cel,
+#mero-egyseg,
+#pohar {
+  width: 100%;
+  min-height: 48px;
+  margin: 6px 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--halvany);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--kartya), var(--szoveg) 5%);
+  color: inherit;
+  font: inherit;
+  font-size: 16px; /* 16 px alatt az iPhone belenagyítana az oldalba */
+}
+
+/* Választható alap teendők */
+#alap-sor {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+#alap-sor legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+#perc-gombok,
+#mennyiseg-gombok {
+  margin-bottom: 16px;
+}
+
+#mennyiseg-allas {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+#mero-sor {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 10px;
+}
+
+.valaszto-sor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.valaszto-gomb {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--vonal);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--perem);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.valaszto-gomb[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--kitoltes);
+  color: var(--kiemelon);
+}
+
+.ablak-gombok {
+  display: flex;
+  gap: 12px;
+}
+
+.ablak-gombok .gomb {
+  flex: 1;
+}
+
+.menu-gombok {
+  display: grid;
+  gap: 10px;
+}
+
+/* Beállítások ablak */
+#beallitas-ablak {
+  background: var(--kartya);
+  scrollbar-width: thin;
+  max-width: 440px;
+  max-height: min(760px, calc(100dvh - 40px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* A lámpák görgetéskor is elérhetők maradnak */
+#beallitas-ablak > .lampak {
+  position: sticky;
+  top: -14px;
+  z-index: 1;
+  margin: -14px -18px 4px;
+  padding: 16px 18px 10px;
+  background: var(--kartya);
+}
+
+#beallitas-ablak h2 {
+  margin: 0;
+}
+
+#beallitas-ablak h3 {
+  margin: 22px 4px 8px;
+  color: var(--halvany);
+  font-size: 13px;
+}
+
+#beallitas-kesz {
+  margin-top: 22px;
+}
+
+/* Összetartozó sorok egy lekerekített dobozban */
+.csoport {
+  padding: 0 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--szoveg) 6%, transparent);
+}
+
+.csoport > :last-child {
+  border-bottom: 0;
+}
+
+#szin-ajanlatok {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--vonal);
+}
+
+.szin-potty {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  max-width: 48px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.szin-potty::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--potty);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+
+.szin-potty[aria-pressed="true"]::before {
+  outline: 2px solid var(--szoveg);
+  outline-offset: 2px;
+}
+
+.kapcsolo input[type="color"] {
+  flex: none;
+  width: 52px;
+  height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.kapcsolo input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.kapcsolo input[type="color"]::-webkit-color-swatch {
+  border: 1px solid var(--halvany);
+  border-radius: 9px;
+}
+
+.kapcsolo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 56px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--vonal);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kapcsolo small {
+  display: block;
+  color: var(--halvany);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+#pohar {
+  flex: none;
+  width: 112px;
+  margin: 0;
+}
+
+.kapcsolo input[role="switch"] {
+  flex: none;
+  position: relative;
+  width: 56px;
+  height: 32px;
+  margin: 0;
+  border: 1px solid var(--halvany);
+  border-radius: 999px;
+  background: var(--sav-hatter);
+  appearance: none;
+  cursor: pointer;
+}
+
+.kapcsolo input[role="switch"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--halvany);
+  transition: translate 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.kapcsolo input[role="switch"]:checked {
+  border-color: var(--kiemelo);
+  background: var(--kitoltes);
+}
+
+.kapcsolo input[role="switch"]:checked::before {
+  background: var(--kiemelon);
+  translate: 24px 0;
+}
+
+/* Hírek és levelek */
+.sorok {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sorok a {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 6px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: var(--belso);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0 0 0.5px var(--vonal);
+  color: inherit;
+  font-size: 13.5px;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.sorok a:hover .hir-cim,
+.sorok a:hover .level-targy {
+  text-decoration: underline;
+}
+
+.sorok small {
+  color: var(--halvany);
+  font-size: 12px;
+}
+
+.hir-cim {
+  font-size: 15px;
+}
+
+.hir-lenyeg:empty,
+.level-ok:empty {
+  display: none;
+}
+
+.level-fej {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.level-mikor {
+  flex: none;
+}
+
+.level-kuldo {
+  font-weight: 500;
+}
+
+.olvasatlan .level-kuldo,
+.olvasatlan .level-targy {
+  font-weight: 700;
+}
+
+.sorok .level-ok {
+  color: var(--figyelem);
+  font-weight: 600;
+}
+
+.allapot {
+  padding: 4px 6px 8px;
+  color: var(--halvany);
+  font-size: 13px;
+  text-align: center;
+}
+
+.panel-gombok {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+#levelek-lapok {
+  margin-bottom: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+
+#levelek-lapok[hidden] {
+  display: none;
+}
+
+#gmail-ablak {
+  max-width: 440px;
+}
+
+#gmail-mezo {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--halvany);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--kartya), var(--szoveg) 5%);
+  color: inherit;
+  font: inherit;
+  font-size: 16px; /* kisebbnél a telefon ránagyítana */
+}
+
+#gmail-ablak ol {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+#gmail-ablak li {
+  margin-bottom: 8px;
+}
+
+#gmail-ablak a {
+  color: inherit;
+  font-weight: 600;
+}
+
+#gmail-ablak code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+#gmail-hiba {
+  min-height: 20px;
+  margin: 6px 0;
+  color: var(--figyelem);
+  font-size: 14px;
+}
+
+/* A beállításokban kikapcsolt részek */
+.nincs-levelek #levelek,
+.nincs-hirek #hirek,
+.nincs-naptar #naptar,
+.nincs-hangulat #hangulat,
+.nincs-hangulat #hangulat-valasz {
+  display: none;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.menu-gombok + h3 {
+  margin-top: 20px;
+}
+
+.tema-gombok {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--szoveg) 10%, transparent);
+}
+
+.tema-gombok button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tema-gombok button[aria-pressed="true"] {
+  background: var(--kitoltes);
+  color: var(--kiemelon);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+
+#beallitas-hiba:empty {
+  display: none;
+}
+
+/* A naptár egy napja fölött megjelenő buborék */
+#program-bubi {
+  position: fixed;
+  z-index: 15;
+  width: max-content;
+  max-width: 240px;
+  padding: 8px 12px;
+  border: 1px solid var(--vonal);
+  border-radius: 14px;
+  background: var(--kartya);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.3);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  animation: megjelenik 0.15s ease-out;
+}
+
+/* Visszajelzés */
+#uzenet {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom)); /* az alsó gomb fölött */
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border-radius: 24px;
+  background: var(--szoveg);
+  color: var(--kartya);
+  transform: translateX(-50%);
+}
+
+#uzenet:empty {
+  display: none;
+}
+
+/* Belépő animációk: induláskor (a "belep" osztályt az app.js teszi fel) */
+.belep #most,
+.belep #naptar,
+.belep #levelek,
+.belep #hirek,
+.belep #tartalom,
+.belep #lista > li {
+  animation: beuszik 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+
+.belep #tartalom { animation-delay: 0.08s; }
+.belep #lista > li { animation-delay: 0.32s; }
+.belep #lista > li:nth-child(1) { animation-delay: 0.12s; }
+.belep #lista > li:nth-child(2) { animation-delay: 0.19s; }
+.belep #lista > li:nth-child(3) { animation-delay: 0.26s; }
+
+.belep .mero-toltes {
+  transform-origin: left;
+  animation: megtelik 0.9s 0.3s ease-out backwards;
+}
+
+.belep #hatter i {
+  animation: kapszula-be 1s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+
+.belep #hatter i:nth-child(2) { animation-delay: 0.08s; }
+.belep #hatter i:nth-child(3) { animation-delay: 0.16s; }
+.belep #hatter i:nth-child(4) { animation-delay: 0.24s; }
+.belep #hatter i:nth-child(5) { animation-delay: 0.32s; }
+
+/* Ablakok, üzenet és a naptár lapozása */
+dialog[open] {
+  animation: ablak-be 0.35s cubic-bezier(0.2, 1.1, 0.4, 1);
+}
+
+dialog[open]::backdrop {
+  animation: megjelenik 0.25s ease-out;
+}
+
+#uzenet {
+  animation: beuszik 0.3s ease-out;
+}
+
+.lap-elore { animation: lap-elore 0.3s ease-out; }
+.lap-hatra { animation: lap-hatra 0.3s ease-out; }
+
+/* A gombok finoman benyomódnak */
+.gomb,
+.halvany-gomb,
+.valaszto-gomb,
+.menu-gomb,
+.naptar-nap,
+.feladat-pipa,
+#hangulat-gombok button {
+  transition: scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.gomb:active,
+.halvany-gomb:active,
+.valaszto-gomb:active,
+.menu-gomb:active,
+.naptar-nap:active,
+.feladat-pipa:active,
+#hangulat-gombok button:active {
+  scale: 0.93;
+}
+
+@keyframes beuszik {
+  from { opacity: 0; translate: 0 22px; }
+}
+
+@keyframes megtelik {
+  from { transform: scaleX(0); }
+}
+
+@keyframes kapszula-be {
+  from { opacity: 0; translate: 40px 0; }
+}
+
+@keyframes ablak-be {
+  from { opacity: 0; translate: 0 28px; scale: 0.94; }
+}
+
+@keyframes megjelenik {
+  from { opacity: 0; }
+}
+
+@keyframes lap-elore {
+  from { opacity: 0; translate: 30px 0; }
+}
+
+@keyframes lap-hatra {
+  from { opacity: 0; translate: -30px 0; }
+}
+
+/* Ha a telefonon csökkentett mozgás van beállítva */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Ha a beállításokban ki vannak kapcsolva az animációk */
+.nincs-animacio *,
+.nincs-animacio *::before,
+.nincs-animacio *::after,
+.nincs-animacio ::backdrop {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tesztek</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 0 auto; padding: 16px; line-height: 1.5; }
+    .jo { color: #08854a; }
+    .rossz { color: #c62828; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Tesztek</h1>
+  <p id="osszegzes"></p>
+  <ul id="eredmenyek"></ul>
+
+  <script src="datum.js"></script>
+  <script src="mero.js"></script>
+  <script src="szinek.js"></script>
+  <script src="hirek.js"></script>
+  <script src="levelek.js"></script>
+  <script>
+    let osszes = 0;
+    let hibas = 0;
+
+    // Összehasonlítja a kapott és a várt értéket, és kiírja az eredményt.
+    function teszt(nev, kapott, vart) {
+      const jo = kapott === vart;
+      osszes++;
+      if (!jo) hibas++;
+
+      const sor = document.createElement("li");
+      sor.className = jo ? "jo" : "rossz";
+      sor.textContent = `${jo ? "✓" : "✗"} ${nev} (várt: ${vart}, kapott: ${kapott})`;
+      document.getElementById("eredmenyek").append(sor);
+    }
+
+    // Dátumok: hónapváltás, évváltás, szökőnap
+    teszt("Február vége, nem szökőév", napEltolas("2026-03-01", -1), "2026-02-28");
+    teszt("Február vége, szökőév", napEltolas("2028-03-01", -1), "2028-02-29");
+    teszt("Évváltás", napEltolas("2026-12-31", 1), "2027-01-01");
+    teszt("Létező nap érvényes", ervenyesNap("2028-02-29"), true);
+    teszt("Nem létező nap érvénytelen", ervenyesNap("2026-02-30"), false);
+
+    // Óraátállítás (Magyarországon 2026. március 29. és október 25.)
+    teszt("Tavaszi óraátállítás", napEltolas("2026-03-28", 2), "2026-03-30");
+    teszt("Őszi óraátállítás", napEltolas("2026-10-24", 2), "2026-10-26");
+    teszt("A gép időzónájában tényleg van óraátállítás",
+      new Date(2026, 2, 28).getTimezoneOffset() !== new Date(2026, 2, 30).getTimezoneOffset(), true);
+    teszt("Éjfél után 5 perccel már az új nap van",
+      datumSzoveg(new Date(2026, 6, 10, 0, 5)), "2026-07-10");
+    teszt("Éjfél előtt 1 perccel még a régi nap van",
+      datumSzoveg(new Date(2026, 6, 10, 23, 59)), "2026-07-10");
+
+    // Naptár
+    teszt("Február napjai", honapNapjai("2026-02-01").length, 28);
+    teszt("Október napjai (óraátállítással)", honapNapjai("2026-10-01").length, 31);
+    teszt("Következő hónap év végén", honapEltolas("2026-12-01", 1), "2027-01-01");
+    teszt("2026. december keddel kezdődik", uresHelyek("2026-12-01"), 1);
+    teszt("2026. november vasárnappal kezdődik", uresHelyek("2026-11-01"), 6);
+    teszt("2026. június hétfővel kezdődik", uresHelyek("2026-06-01"), 0);
+
+    // Felismeri, mi mérhető
+    const javaslat = (nev) => {
+      const mero = meroJavaslat(nev);
+      return mero ? `${mero.cel} ${mero.egyseg}` : "pipa";
+    };
+    teszt("Vizet iszok", javaslat("vizet iszok"), "2000 ml");
+    teszt("2 liter víz", javaslat("2 liter víz"), "2000 ml");
+    teszt("1,5 l víz", javaslat("1,5 l víz"), "1500 ml");
+    teszt("30 perc olvasás", javaslat("30 perc olvasás"), "30 perc");
+    teszt("20 oldal olvasás", javaslat("20 oldal olvasás"), "20 oldal");
+    teszt("10 000 lépés", javaslat("10 000 lépés"), "10000 lépés");
+    teszt("5 km futás", javaslat("5 km futás"), "5 km");
+    teszt("8 óra alvás", javaslat("8 óra alvás"), "8 óra");
+    teszt("Bevásárlás csak kipipálható", javaslat("Bevásárlás"), "pipa");
+    teszt("Vizsga nem víz", javaslat("Vizsga jelentkezés"), "pipa");
+    teszt("2 levél feladása nem liter", javaslat("2 levél feladása"), "pipa");
+    teszt("0 perc nem lehet cél", javaslat("0 perc pihenés"), "pipa");
+
+    // Százalék
+    const ma = "2026-05-15";
+    const viz = { mero: { egyseg: "ml", cel: 2000 }, nap: ma, mennyi: 750, kesz: false };
+    teszt("750 / 2000 ml", szazalek(keszArany(viz, ma)), 37);
+    teszt("Másnap nulláról indul", keszArany(viz, "2026-05-16"), 0);
+    teszt("Hozzáadás", mennyisegHozzaadva(viz, 250, ma).mennyi, 1000);
+    teszt("Másnapi hozzáadás a tegnapit nem számolja bele", mennyisegHozzaadva(viz, 250, "2026-05-16").mennyi, 250);
+    teszt("Levonásnál nem mehet nulla alá", mennyisegHozzaadva(viz, -1000, ma).mennyi, 0);
+    teszt("A cél fölött is 100%", szazalek(keszArany(mennyisegHozzaadva(viz, 5000, ma), ma)), 100);
+    teszt("1999 / 2000 még nem 100%", szazalek(1999 / 2000), 99);
+    teszt("29 / 100 pontosan 29%", szazalek(29 / 100), 29);
+    const km = { mero: { egyseg: "km", cel: 0.3 }, nap: ma, mennyi: 0.1, kesz: false };
+    teszt("0,1 + 0,2 km eléri a 0,3 km-t", keszArany(mennyisegHozzaadva(km, 0.2, ma), ma), 1);
+    teszt("Együttes haladás", napiArany([viz, { mero: null, kesz: true }], ma), 0.6875);
+    teszt("Üres lista", napiArany([], ma), 0);
+
+    // Saját színek
+    teszt("Fehér és fekete kontrasztja", Math.round(kontraszt("#ffffff", "#000000")), 21);
+    teszt("Sárgán fekete a szöveg", szovegSzin("#ffe600"), "#000000");
+    teszt("Sötétkéken fehér a szöveg", szovegSzin("#002a80"), "#ffffff");
+    teszt("Hibás színt nem fogad el", ervenyesSzin("red; x"), false);
+    teszt("Átállítás nélkül marad minden", Object.keys(szinValtozok({}, "fekete")).length, 0);
+    teszt("Világos ablakon fekete a szöveg", szinValtozok({ panel: "#ffffff" }, "fekete")["--szoveg"], "#000000");
+    teszt("Fehér fejlécen a fehér logó feketére vált",
+      szinValtozok({ fejlec: "#ffffff" }, "fekete")["--logo"], "#000000");
+    teszt("Minden kész szín olvasható a fehér ablakon",
+      SZIN_AJANLATOK.every(([, feher]) => kontraszt(feher, "#ffffff") >= 4.5), true);
+    teszt("Minden kész szín olvasható a fekete ablakon",
+      SZIN_AJANLATOK.every(([, , fekete]) => kontraszt(fekete, "#1b2226") >= 4.5), true);
+
+    // Hírek
+    const rss = `<rss><channel><item><title>Első hír</title><link>https://pelda.hu/1</link>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0100</pubDate>
+      <description><![CDATA[<p>Első mondat. Második mondat. Harmadik mondat.</p><p>The post</p>]]></description></item>
+      <item><title>Rossz link</title><link>javascript:alert(1)</link>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 +0100</pubDate></item></channel></rss>`;
+    const olvasott = hirekOlvasasa(rss, "Példa");
+    teszt("Veszélyes linkű hír kimarad", olvasott.length, 1);
+    teszt("A hírből két mondat marad", olvasott[0].lenyeg, "Első mondat. Második mondat.");
+    const del = Date.parse("2026-12-28T12:00:00+01:00");
+    const hir = (forras, cim, ora) => ({ forras, cim, lenyeg: "", link: "https://pelda.hu", mikor: del - ora * 3600000 });
+    const valogatott = hirekValogatasa([
+      hir("A", "Megnyílt a felújított budapesti állatkert", 1),
+      hir("A", "Visszafizeti a kormány a bányajáradékot az építőknek", 3),
+      hir("B", "Bányajáradék: visszafizetés jön, döntött a kormány az építőkről", 2),
+      hir("B", "Tegnapelőtti esemény, amely már senkit sem érdekel", 40),
+    ], del);
+    teszt("Ugyanaz a hír egyszer szerepel, a régi kimarad", valogatott.length, 2);
+    teszt("Amiről többen írnak, az az első", valogatott[0].forrasok.join(), "B,A");
+    teszt("Mennyi ideje", mennyiIdeje(del - 7200000, del), "2 órája");
+
+    // Levelek
+    const level = (reszek) => ({ cimkek: ["INBOX", "IMPORTANT"], mikor: 1, kuldo: "Anna <anna@pelda.hu>",
+      targy: "Szia", valaszcim: "", hitelesites: "mx.google.com; dmarc=pass", ...reszek });
+    teszt("Rendes levél nem gyanús", gyanuOka(level({})), "");
+    teszt("Igazi banki levél nem gyanús", gyanuOka(level({ kuldo: '"OTP Bank" <info@mail.otpbank.hu>' })), "");
+    teszt("Hamis banki levél gyanús", gyanuOka(level({ kuldo: "OTP Bank <info@otpbank.hu.csalo.com>" })) !== "", true);
+    teszt("Hasonló nevű cím is gyanús", gyanuOka(level({ kuldo: "PayPal <a@nempaypal.com>" })) !== "", true);
+    teszt("Nem igazolt feladó gyanús", gyanuOka(level({ hitelesites: "dmarc=fail" })) !== "", true);
+    teszt("Sürgető levél más válaszcímmel gyanús",
+      gyanuOka(level({ targy: "Fiókját zároljuk", valaszcim: "x@mashol.com" })) !== "", true);
+    const szetvalogatva = levelekSzetvalogatasa([level({}), level({ cimkek: ["SPAM"] }), level({ cimkek: ["INBOX"] })]);
+    teszt("Szétválogatás", `${szetvalogatva.fontos.length},${szetvalogatva.gyanus.length}`, "1,1");
+    teszt("Client ID ellenőrzése", ervenyesAzonosito("123-abc.apps.googleusercontent.com"), true);
+    teszt("Titkos kulcsot nem fogad el", ervenyesAzonosito("GOCSPX-valami"), false);
+
+    const idozona = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    document.getElementById("osszegzes").textContent =
+      `${osszes - hibas}/${osszes} teszt sikeres. Időzóna: ${idozona}`;
+  </script>
+</body>
+</html>
