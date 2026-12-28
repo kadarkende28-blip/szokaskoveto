@@ -3,7 +3,7 @@
 // FONTOS: ha bármelyik fájlt módosítod, növeld itt a számot (v1 → v2),
 // különben a telefon a régi változatot mutatja tovább.
 const ELOTAG = "szokaskoveto-";
-const GYORSITOTAR = ELOTAG + "v16";
+const GYORSITOTAR = ELOTAG + "v17";
 
 const FAJLOK = [
   "./",
@@ -16,6 +16,7 @@ const FAJLOK = [
   "idozito.js",
   "hirek.js",
   "levelek.js",
+  "idojaras.js",
   "app.js",
   "szinek.js",
   "megjelenes.js",

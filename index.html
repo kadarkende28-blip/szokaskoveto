@@ -40,6 +40,14 @@
     <symbol id="ikon-torles" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="ikon-pontok" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></symbol>
     <symbol id="ikon-pipa" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="ikon-ido-nap" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></symbol>
+    <symbol id="ikon-ido-hold" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></symbol>
+    <symbol id="ikon-ido-reszben" viewBox="0 0 24 24"><path d="M8 2.8v1.4M2.8 8h1.4M4.3 4.3l1 1M11.7 4.3l-1 1M5.2 10.3A3.6 3.6 0 0 1 11 6.2"/><path d="M8.5 19.5h8.7a3.6 3.6 0 0 0 .5-7.15 5.3 5.3 0 0 0-10.2 1A3.1 3.1 0 0 0 8.5 19.5z"/></symbol>
+    <symbol id="ikon-ido-felho" viewBox="0 0 24 24"><path d="M7 18.5h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11.6 3.5 3.5 0 0 0 7 18.5z"/></symbol>
+    <symbol id="ikon-ido-kod" viewBox="0 0 24 24"><path d="M7 14.5h10a3.7 3.7 0 0 0 .5-7.4A5.7 5.7 0 0 0 6.5 8 3.3 3.3 0 0 0 7 14.5z"/><path d="M5 18h14M8 21h8"/></symbol>
+    <symbol id="ikon-ido-eso" viewBox="0 0 24 24"><path d="M7 14.5h10a3.7 3.7 0 0 0 .5-7.4A5.7 5.7 0 0 0 6.5 8 3.3 3.3 0 0 0 7 14.5z"/><path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/></symbol>
+    <symbol id="ikon-ido-ho" viewBox="0 0 24 24"><path d="M7 14.5h10a3.7 3.7 0 0 0 .5-7.4A5.7 5.7 0 0 0 6.5 8 3.3 3.3 0 0 0 7 14.5z"/><path d="M8 18h.01M12 18h.01M16 18h.01M10 21h.01M14 21h.01"/></symbol>
+    <symbol id="ikon-ido-zivatar" viewBox="0 0 24 24"><path d="M7 14.5h10a3.7 3.7 0 0 0 .5-7.4A5.7 5.7 0 0 0 6.5 8 3.3 3.3 0 0 0 7 14.5z"/><path d="M12.8 15.5l-2.3 3.2h3l-2.3 3.3"/></symbol>
   </svg>
 
   <!-- Fejléc a logóval. A felirat rajzként van benne, ezért nem kell hozzá betűfájl. -->
@@ -57,6 +65,11 @@
       <path pathLength="1" style="--kezd: 0.75; --hossz: 0.09" d="M210,46C211.7,42.8 217.4,32.7 220,27C222.6,21.3 224.7,15.4 225.5,12C226.3,8.6 225.9,6.7 225,6.5C224.1,6.3 221.8,7.6 220,11C218.2,14.4 216.3,18.8 214,27C211.7,35.2 208.8,47.8 206,60C203.2,72.2 199.5,88.7 197,100C194.5,111.3 192.3,121.2 191,128C189.7,134.8 189.5,138.4 189.3,141C189.1,143.6 189.6,144 190,143.8C190.4,143.6 191.4,140.6 191.7,140"/>
       <path pathLength="1" style="--kezd: 0.86; --hossz: 0.14" d="M218.5,71C218,72.8 215.9,78.8 215.7,82C215.5,85.2 216.6,88.5 217.5,90C218.4,91.5 219.6,91.7 221,91C222.4,90.3 223.7,89 226,86C228.3,83 233.3,75.2 234.8,73C234,78.8 232.1,96.5 230,108C227.9,119.5 224.8,131.7 222,142C219.2,152.3 215.8,162.9 213,170C210.2,177.1 207,181.8 205,184.5C203,187.2 202.3,187.4 201,186.5C199.7,185.6 197.8,182.2 197,179C196.2,175.8 196,172.3 196.5,167C197,161.7 197.8,154.2 200,147C202.2,139.8 205.8,131 210,124C214.2,117 219.7,110.6 225,105C230.3,99.4 236.2,95 242,90.5C247.8,86 257,80.3 260,78.3"/>
     </svg>
+    <!-- Időjárás: rákoppintva látszanak a részletek, és ott lehet várost váltani -->
+    <button id="idojaras" type="button">
+      <span><svg class="ikon"><use id="idojaras-ikon"/></svg><b id="idojaras-fok"></b></span>
+      <small id="idojaras-varos"></small>
+    </button>
   </header>
 
   <main>
@@ -278,6 +291,26 @@
   </dialog>
 
   <!-- Gmail összekötése: egyszer kell megcsinálni -->
+  <dialog id="idojaras-ablak" aria-labelledby="idojaras-cim">
+    <h2 id="idojaras-cim"></h2>
+    <div id="idojaras-most">
+      <svg class="ikon"><use id="idojaras-nagy-ikon"/></svg>
+      <b id="idojaras-nagy-fok"></b>
+      <span id="idojaras-leiras"></span>
+    </div>
+    <p id="idojaras-reszletek" class="allapot"></p>
+    <form id="varos-urlap">
+      <label for="varos-mezo">Másik város</label>
+      <input id="varos-mezo" type="text" maxlength="60" autocomplete="off" required>
+      <p id="varos-hiba" role="status"></p>
+      <div class="ablak-gombok">
+        <button id="idojaras-megse" class="gomb mellek" type="button">Bezárás</button>
+        <button id="varos-mentes" class="gomb telt" type="submit">Mentés</button>
+      </div>
+    </form>
+    <p class="allapot">Adatok: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></p>
+  </dialog>
+
   <dialog id="gmail-ablak" aria-labelledby="gmail-cim">
     <h2 id="gmail-cim">Gmail összekötése</h2>
     <form id="gmail-urlap">
@@ -346,6 +379,10 @@
     <label class="kapcsolo">
       <span>Hírek</span>
       <input type="checkbox" role="switch" data-beallitas="hirek">
+    </label>
+    <label class="kapcsolo">
+      <span>Időjárás</span>
+      <input type="checkbox" role="switch" data-beallitas="idojaras">
     </label>
     <label class="kapcsolo">
       <span>Hangulat és energia</span>
@@ -456,6 +493,7 @@
   <script src="idozito.js"></script>
   <script src="hirek.js"></script>
   <script src="levelek.js"></script>
+  <script src="idojaras.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

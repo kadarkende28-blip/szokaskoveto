@@ -635,6 +635,10 @@ elem("hirek-tobb").addEventListener("click", () => {
   hirekMegjelenitese();
 });
 
+elem("idojaras").addEventListener("click", idojarasMegnyitasa);
+elem("varos-urlap").addEventListener("submit", varosMentese);
+elem("idojaras-megse").addEventListener("click", () => elem("idojaras-ablak").close());
+
 elem("levelek-gomb").addEventListener("click", levelekFrissitese);
 elem("levelek-levalasztas").addEventListener("click", gmailLevalasztasa);
 elem("levelek-fontos").addEventListener("click", () => levelLapValasztas("fontos"));
@@ -667,8 +671,11 @@ megjelenites();
 animacio(document.body, "belep");
 hirekMegjelenitese();
 hirekFrissitese();
+idojarasMegjelenitese();
+idojarasFrissitese();
 levelekMegjelenitese();
 if (gmailAzonosito()) googleBetoltese();
+setInterval(idojarasFrissitese, 60000);
 setInterval(hirekFrissitese, 60000); // csak akkor tölt le, ha már 20 percesek a hírek
 setInterval(idozitoFrissitese, 500);
 setInterval(oraFrissitese, 1000);

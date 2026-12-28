@@ -45,6 +45,7 @@ const ALAP_BEALLITASOK = {
   naptar: true,
   levelek: true,
   hirek: true,
+  idojaras: true,
   hangulat: true,
   pipaNullazas: false,
   pohar: 250,
@@ -76,7 +77,7 @@ function beallitasMentese(nev, ertek) {
 
 // A kikapcsolt részeket a style.css rejti el ezekkel az osztályokkal.
 function kapcsolokAlkalmazasa() {
-  for (const nev of ["animacio", "naptar", "levelek", "hirek", "hangulat"]) {
+  for (const nev of ["animacio", "naptar", "levelek", "hirek", "idojaras", "hangulat"]) {
     document.documentElement.classList.toggle(`nincs-${nev}`, !beallitasok()[nev]);
   }
 }

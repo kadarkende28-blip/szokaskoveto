@@ -106,6 +106,7 @@ function szinValtozok(sajat, tema) {
   }
   if (sajat.fejlec) {
     const szin = szinek.fejlec;
+    valtozok["--fejlec-szoveg"] = szovegSzin(szin);
     valtozok["--fejlec"] =
       `linear-gradient(180deg, ${sotetebb(szin, 14)}, ${szin} 50%, ${vilagosabb(szin, 14)})`;
   }

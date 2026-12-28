@@ -20,6 +20,7 @@
   <script src="szinek.js"></script>
   <script src="hirek.js"></script>
   <script src="levelek.js"></script>
+  <script src="idojaras.js"></script>
   <script>
     let osszes = 0;
     let hibas = 0;
@@ -144,6 +145,19 @@
     teszt("Szétválogatás", `${szetvalogatva.fontos.length},${szetvalogatva.gyanus.length}`, "1,1");
     teszt("Client ID ellenőrzése", ervenyesAzonosito("123-abc.apps.googleusercontent.com"), true);
     teszt("Titkos kulcsot nem fogad el", ervenyesAzonosito("GOCSPX-valami"), false);
+
+    // Időjárás
+    teszt("Éjjel derült: hold", idojarasLeiras(0, false).join(), "hold,Derült");
+    teszt("Havazás", idojarasLeiras(73, true).join(), "ho,Havazás");
+    teszt("Zivatar", idojarasLeiras(95, true)[0], "zivatar");
+    teszt("Mínusz fok", fokSzoveg(-3.6), "−4°");
+    teszt("Nincs mínusz nulla", fokSzoveg(-0.3), "0°");
+    const varosok = [
+      { name: "Baja", country_code: "MX", latitude: 1, longitude: 1 },
+      { name: "Baja", country_code: "HU", country: "Magyarország", latitude: 46, longitude: 19 },
+    ];
+    teszt("A magyar város az első", helyValasztas(varosok, "baja").orszag, "Magyarország");
+    teszt("Nincs ilyen város", helyValasztas([], "xyz"), null);
 
     const idozona = Intl.DateTimeFormat().resolvedOptions().timeZone;
     document.getElementById("osszegzes").textContent =

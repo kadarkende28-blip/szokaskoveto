@@ -8,6 +8,7 @@
   --hatter-atmenet: linear-gradient(180deg, #ffffff, #e9edef);
   --fejlec: linear-gradient(180deg, #ffffff, #fbfdfc 20%, #f3f8f6 40%, #e8f2ed 60%, #dbeae3 80%, #cee3d9);
   --ragyogas: 47 200 130;
+  --fejlec-szoveg: #000000;
   --fejlec-feny: 47 181 124; /* a pulzáló fény színe */
   --csik: rgb(8 60 36 / 0.22); /* a fejléc alatti csík: egyszerű árnyék */
   --kartya: #ffffff;
@@ -44,6 +45,7 @@
   --hatter-atmenet: linear-gradient(180deg, #20282d, #12171a 55%, #181e22);
   --fejlec: linear-gradient(180deg, #0e1317, #11171b 20%, #172025 40%, #1f2a30 60%, #29353d 80%, #333f48);
   --ragyogas: 190 228 255;
+  --fejlec-szoveg: #ffffff;
   --fejlec-feny: 132 188 222;
   --csik: rgb(255 255 255 / 0.24);
   --kartya: #1b2226;
@@ -313,6 +315,72 @@ select:focus-visible {
   fill: var(--logo, var(--kiemelo));
   stroke: var(--logo, var(--kiemelo)); /* kicsit vastagítja a vékony kézírást */
   stroke-width: 1.8;
+}
+
+/* Időjárás a fejléc jobb sarkában */
+#idojaras {
+  flex: none;
+  max-width: 130px;
+  min-width: 48px;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fejlec-szoveg);
+  text-align: right;
+}
+
+#idojaras span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+#idojaras small {
+  display: block;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#idojaras.regi {
+  opacity: 0.6; /* régi vagy hiányzó adat */
+}
+
+/* Keskeny telefonon a logónak is kell a hely */
+@media (max-width: 480px) {
+  #idojaras {
+    max-width: 68px;
+  }
+}
+
+#idojaras-most {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0;
+  font-size: 18px;
+}
+
+#idojaras-most .ikon {
+  width: 48px;
+  height: 48px;
+  stroke-width: 1.5;
+}
+
+#idojaras-most b {
+  font-size: 44px;
+  line-height: 1;
+}
+
+#idojaras-ablak a {
+  color: inherit;
 }
 
 /* Mac-es ablakok folyékony üvegből: elmossák és élénkítik a hátteret, a szélükön megtörik a fény */
@@ -1201,6 +1269,7 @@ dialog h2,
 #program-mezo,
 #program-ido,
 #mennyiseg-mezo,
+#varos-mezo,
 #mero-cel,
 #mero-egyseg,
 #pohar {
@@ -1562,6 +1631,7 @@ dialog h2,
   user-select: all;
 }
 
+#varos-hiba,
 #gmail-hiba {
   min-height: 20px;
   margin: 6px 0;
@@ -1572,6 +1642,7 @@ dialog h2,
 /* A beállításokban kikapcsolt részek */
 .nincs-levelek #levelek,
 .nincs-hirek #hirek,
+.nincs-idojaras #idojaras,
 .nincs-naptar #naptar,
 .nincs-hangulat #hangulat,
 .nincs-hangulat #hangulat-valasz {
