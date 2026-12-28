@@ -233,17 +233,6 @@ select:focus-visible {
   70% { opacity: 0; }
 }
 
-/* A logó együtt dobban a fénnyel */
-#logo {
-  transform-origin: left center;
-  animation: dobban 1.5s ease-out infinite;
-}
-
-@keyframes dobban {
-  0%, 70%, 100% { transform: scale(1); }
-  14% { transform: scale(1.045); }
-}
-
 /* A fejléc alsó széle: álló csík, nem része a pulzálásnak */
 #fejlec-csik {
   position: absolute;
