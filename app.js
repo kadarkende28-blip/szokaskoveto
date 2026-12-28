@@ -228,7 +228,7 @@ function menuGombBeallitasa(kartya, feladat) {
   const gomb = kartya.querySelector(".menu-gomb");
   gomb.id = `menu-${feladat.id}`;
   gomb.setAttribute("aria-label", `${feladat.nev}: szerkesztés vagy törlés`);
-  gomb.addEventListener("click", () => menuMegnyitasa(feladat));
+  gomb.addEventListener("click", () => menuMegnyitasa(feladat, gomb));
 }
 
 // Kipipálható teendő
@@ -521,7 +521,10 @@ function atirva(feladat, nev, mero) {
   return { ...feladat, nev, mero, ...(ujMeres && { kesz: false, nap: "", mennyi: 0 }) };
 }
 
-function menuMegnyitasa(feladat) {
+let menuGorgetes = 0; // hol állt az oldal, amikor a menü kinyílt
+
+// Kis menü a kártya három pontja mellett
+function menuMegnyitasa(feladat, gomb) {
   elem("menu-cim").textContent = feladat.nev;
   elem("menu-atnevezes").onclick = () => {
     elem("menu-ablak").close();
@@ -533,7 +536,17 @@ function menuMegnyitasa(feladat) {
       tarolas(feladatok.filter((masik) => masik.id !== feladat.id));
     });
   };
+  menuGorgetes = window.scrollY;
   elem("menu-ablak").showModal();
+  menuElhelyezese(gomb.getBoundingClientRect());
+}
+
+// A gomb bal oldalára teszi a menüt, de úgy, hogy ne lógjon ki a képernyőről.
+function menuElhelyezese(gomb) {
+  const menu = elem("menu-ablak");
+  const hely = (kivant, meret, kepernyo) => Math.max(8, Math.min(kivant, kepernyo - meret - 8));
+  menu.style.left = `${hely(gomb.left - menu.offsetWidth - 6, menu.offsetWidth, document.documentElement.clientWidth)}px`;
+  menu.style.top = `${hely(gomb.top, menu.offsetHeight, window.innerHeight)}px`;
 }
 
 // Megerősítést kér, és csak igen válasz esetén futtatja le a megadott műveletet.
@@ -629,6 +642,16 @@ elem("mennyiseg-urlap").addEventListener("submit", mennyisegMentese);
 elem("mennyiseg-megse").addEventListener("click", () => elem("mennyiseg-ablak").close());
 
 elem("menu-megse").addEventListener("click", () => elem("menu-ablak").close());
+// A menü mellé koppintva vagy görgetéskor is bezárul
+elem("menu-ablak").addEventListener("click", (esemeny) => {
+  if (esemeny.target === elem("menu-ablak")) elem("menu-ablak").close();
+});
+window.addEventListener("resize", () => elem("menu-ablak").close());
+window.addEventListener("scroll", () => {
+  // A böngésző nyitáskor mozgás nélkül is jelez görgetést, azt nem vesszük figyelembe.
+  if (Math.abs(window.scrollY - menuGorgetes) > 10) elem("menu-ablak").close();
+});
+
 elem("kerdes-megse").addEventListener("click", () => elem("kerdes-ablak").close());
 
 elem("naptar-elozo").addEventListener("click", () => naptarLapozas(-1));
