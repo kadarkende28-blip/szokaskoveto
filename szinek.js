@@ -11,6 +11,7 @@ const ALAP_SZINEK = {
     hatter: "#f3f5f6",
     fejlec: "#e8f2ed",
     feny: "#2fb57c",
+    viz: "#5cb8f0",
   },
   fekete: {
     kiemelo: "#ffffff",
@@ -19,6 +20,7 @@ const ALAP_SZINEK = {
     hatter: "#12171a",
     fejlec: "#1f2a30",
     feny: "#84bcde",
+    viz: "#409ce2",
   },
 };
 
@@ -113,6 +115,12 @@ function szinValtozok(sajat, tema) {
   if (sajat.feny) {
     valtozok["--fejlec-feny"] = szinReszei(szinek.feny).join(" ");
     valtozok["--ragyogas"] = szinReszei(szinek.feny).join(" ");
+  }
+
+  if (sajat.viz) {
+    const reszek = szinReszei(szinek.viz);
+    valtozok["--viz"] = reszek.join(" ");
+    valtozok["--viz-mely"] = reszek.map((ertek) => Math.round(ertek * 0.62)).join(" "); // lefelé sötétedik
   }
 
   // Ezek több színtől is függnek, hogy a felirat mindig olvasható maradjon.

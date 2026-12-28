@@ -69,6 +69,7 @@
     <button id="idojaras" type="button">
       <span><svg class="ikon"><use id="idojaras-ikon"/></svg><b id="idojaras-fok"></b></span>
       <small id="idojaras-varos"></small>
+      <small id="idojaras-roviden"></small>
     </button>
   </header>
 
@@ -299,6 +300,11 @@
       <span id="idojaras-leiras"></span>
     </div>
     <p id="idojaras-reszletek" class="allapot"></p>
+    <dl id="idojaras-csempek"></dl>
+    <h3>Következő órák</h3>
+    <ul id="idojaras-orak"></ul>
+    <h3>Következő napok</h3>
+    <ul id="idojaras-napok"></ul>
     <form id="varos-urlap">
       <label for="varos-mezo">Másik város</label>
       <input id="varos-mezo" type="text" maxlength="60" autocomplete="off" required>
@@ -351,6 +357,7 @@
       <label class="kapcsolo"><span>Háttér</span><input type="color" data-szin="hatter"></label>
       <label class="kapcsolo"><span>Fejléc</span><input type="color" data-szin="fejlec"></label>
       <label class="kapcsolo"><span>Fény<small>A fejléc pulzálása és a logó ragyogása</small></span><input type="color" data-szin="feny"></label>
+      <label class="kapcsolo"><span>Víz<small>A palackban</small></span><input type="color" data-szin="viz"></label>
     </div>
     <button id="szin-vissza" class="gomb mellek teljes" type="button">Eredeti színek visszaállítása</button>
 
@@ -412,26 +419,31 @@
   </dialog>
 
   <!-- Egy előre felvett program sorának mintája -->
-  <!-- Vizespalack: a ml-ben mért teendőnél ez kerül a százalék és a csík helyére -->
+  <template id="ido-minta">
+    <li><span></span><svg class="ikon" role="img"><use/></svg><b></b><small></small></li>
+  </template>
+  <!-- Vizespalack: a ml-ben mért teendőnél ez kerül a csík helyére, a kártya bal oldalára -->
   <template id="palack-minta">
     <div class="palack" role="progressbar" aria-valuemin="0" aria-valuemax="100">
       <div class="palack-sugar"></div>
       <div class="palack-belso">
-          <div class="palack-sugar"></div>
+        <div class="palack-sugar"></div>
         <div class="palack-viz toltes">
           <div class="palack-hullam">
-            <svg viewBox="0 0 480 22"><path d="M0 10q30-10 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V22H0z"/></svg>
-            <svg viewBox="0 0 480 22"><path d="M0 10q30-10 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V22H0z"/></svg>
+            <svg viewBox="0 0 480 13"><path d="M0 6q15-6 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V13H0z"/></svg>
+            <svg viewBox="0 0 480 13"><path d="M0 6q15-6 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V13H0z"/></svg>
             <i></i><i></i><i></i><i></i><i></i>
           </div>
         </div>
       </div>
-      <svg class="palack-rajz" viewBox="0 0 180 300" aria-hidden="true">
-        <path d="M70 24V46C70 66 16 66 16 108V172C16 178 21 180 21 186C21 192 16 194 16 200V272Q16 296 40 296H140Q164 296 164 272V200C164 194 159 192 159 186C159 180 164 178 164 172V108C164 66 110 66 110 46V24Z"/>
-        <path class="palack-feny" d="M29 112V166M29 206V262"/>
-        <rect class="palack-kupak" x="64" y="4" width="52" height="19" rx="5"/>
+      <svg class="palack-rajz" viewBox="0 0 96 190" aria-hidden="true">
+        <path d="M36 26V36C36 48 14 52 14 74V166Q14 186 34 186H62Q82 186 82 166V74C82 52 60 48 60 36V26Z"/>
+        <path class="palack-beosztas" d="M71 86H79M66 124H79M71 162H79"/>
+        <g class="palack-kupak">
+          <path d="M40 11V9a8 6 0 0 1 16 0v2"/>
+          <rect x="32" y="11" width="32" height="15" rx="5"/>
+        </g>
       </svg>
-      <p><strong class="mero-szazalek"></strong><span class="mero-allas"></span></p>
     </div>
   </template>
   <template id="program-minta">

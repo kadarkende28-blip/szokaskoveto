@@ -257,7 +257,6 @@ function meroKeszites(feladat) {
   // A víz csík helyett palackot kap.
   if (egyseg === "ml") {
     kartya.querySelector("li").classList.add("palackos");
-    kartya.querySelector(".mero-szamok").remove();
     kartya.querySelector(".mero-sav").replaceWith(elem("palack-minta").content.cloneNode(true));
   }
 
@@ -683,7 +682,10 @@ hirekFrissitese();
 idojarasMegjelenitese();
 idojarasFrissitese();
 levelekMegjelenitese();
-if (gmailAzonosito()) googleBetoltese();
+if (gmailAzonosito()) {
+  googleBetoltese();
+  if (belepes) levelekFrissitese(); // újratöltés után nem kell újra belépni
+}
 setInterval(idojarasFrissitese, 60000);
 setInterval(hirekFrissitese, 60000); // csak akkor tölt le, ha már 20 percesek a hírek
 setInterval(idozitoFrissitese, 500);

@@ -7,7 +7,9 @@ const GMAIL_ENGEDELY = "https://www.googleapis.com/auth/gmail.metadata";
 const GMAIL_CIM = "https://gmail.googleapis.com/gmail/v1/users/me/messages";
 const LEVEL_SZAM = 6; // ennyi levél látszik egy csoportban
 
-let belepes = null; // { token, lejar }, csak addig él, amíg a lap nyitva van
+const BELEPES_KULCS = "szokaskoveto-belepes";
+
+let belepes = mentettBelepes(); // { token, lejar }
 let levelek = null; // { fontos: [], gyanus: [] }
 let levelLap = "fontos";
 
@@ -78,6 +80,27 @@ function levelekSzetvalogatasa(osszes) {
 
 // ---------- KAPCSOLAT A GOOGLE-LEL ----------
 
+// A belépést a sessionStorage őrzi: az oldal újratöltését túléli, a lap bezárásakor viszont törlődik.
+// A Google egy óra után mindenképp lejáratja. A levelek sehova nem mentődnek el.
+function mentettBelepes() {
+  try {
+    const mentett = JSON.parse(sessionStorage.getItem(BELEPES_KULCS));
+    return mentett?.token && mentett.lejar > Date.now() ? mentett : null;
+  } catch {
+    return null;
+  }
+}
+
+function belepesTarolasa(uj) {
+  belepes = uj;
+  try {
+    if (uj) sessionStorage.setItem(BELEPES_KULCS, JSON.stringify(uj));
+    else sessionStorage.removeItem(BELEPES_KULCS);
+  } catch {
+    // Ha nem menthető, újratöltés után újra be kell lépni.
+  }
+}
+
 function gmailAzonosito() {
   return localStorage.getItem(GMAIL_KULCS) ?? "";
 }
@@ -117,7 +140,7 @@ function gmailBelepes() {
       scope: GMAIL_ENGEDELY,
       callback: (valasz) => {
         if (!valasz.access_token) return levelekMegjelenitese("Nem kaptam engedélyt a Google-től.");
-        belepes = { token: valasz.access_token, lejar: Date.now() + (valasz.expires_in - 60) * 1000 };
+        belepesTarolasa({ token: valasz.access_token, lejar: Date.now() + (valasz.expires_in - 60) * 1000 });
         levelekFrissitese();
       },
       error_callback: () => levelekMegjelenitese("A belépés megszakadt. Próbáld újra."),
@@ -146,7 +169,7 @@ function gmailMentese(esemeny) {
 function gmailLevalasztasa() {
   if (belepes) window.google?.accounts?.oauth2?.revoke(belepes.token);
   localStorage.removeItem(GMAIL_KULCS);
-  belepes = null;
+  belepesTarolasa(null);
   levelek = null;
   levelekMegjelenitese();
 }
@@ -178,7 +201,7 @@ async function levelLetoltese(id) {
 
 async function levelekFrissitese() {
   if (!belepes || Date.now() > belepes.lejar) {
-    belepes = null;
+    belepesTarolasa(null);
     return gmailBelepes();
   }
   const gomb = elem("levelek-gomb");
@@ -201,7 +224,7 @@ async function levelekFrissitese() {
     }
     levelek = levelekSzetvalogatasa(osszes);
   } catch (baj) {
-    if (baj.message === "401") belepes = null;
+    if (baj.message === "401") belepesTarolasa(null);
     hiba =
       baj.message === "401" ? "Lejárt a belépés. Lépj be újra."
       : baj.message === "403" ? "A Google elutasította. Be van kapcsolva a Gmail API?"
