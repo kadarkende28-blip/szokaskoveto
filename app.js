@@ -211,7 +211,7 @@ function savokMozgatasa(regiSavok) {
     sav.style.setProperty("--kesz", regiSavok.get(sav.id));
     void sav.offsetWidth; // enélkül a böngésző nem venné észre a két külön értéket
     sav.style.setProperty("--kesz", uj);
-    // A palacknál ettől nyílik ki a kupak és indul el a vízsugár.
+    // A doboznál ettől nyílik ki a doboz füle és indul el a vízsugár.
     sav.closest("li").classList.toggle("toltodik", Number(uj) > Number(regiSavok.get(sav.id)));
   }
 }
@@ -254,10 +254,10 @@ function meroKeszites(feladat) {
   const allas = `${szamSzoveg(mennyi)} / ${szamSzoveg(cel)} ${egyseg}`;
   menuGombBeallitasa(kartya, feladat);
 
-  // A víz csík helyett palackot kap.
+  // A víz csík helyett dobozt kap.
   if (egyseg === "ml") {
-    kartya.querySelector("li").classList.add("palackos");
-    kartya.querySelector(".mero-sav").replaceWith(elem("palack-minta").content.cloneNode(true));
+    kartya.querySelector("li").classList.add("dobozos");
+    kartya.querySelector(".mero-sav").replaceWith(elem("doboz-minta").content.cloneNode(true));
   }
 
   kartya.querySelector(".mero-szazalek").textContent = `${kesz}%`;
