@@ -216,7 +216,7 @@
         <strong class="mero-szazalek"></strong>
         <span class="mero-allas"></span>
       </p>
-      <div class="mero-sav" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="mero-toltes"></div></div>
+      <div class="mero-sav" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="mero-toltes toltes"></div></div>
       <div class="kartya-gombok">
         <button class="halvany-gomb gyors-gomb" type="button"></button>
         <button class="halvany-gomb beiro-gomb" type="button">Beírás</button>
@@ -412,6 +412,28 @@
   </dialog>
 
   <!-- Egy előre felvett program sorának mintája -->
+  <!-- Vizespalack: a ml-ben mért teendőnél ez kerül a százalék és a csík helyére -->
+  <template id="palack-minta">
+    <div class="palack" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+      <div class="palack-sugar"></div>
+      <div class="palack-belso">
+          <div class="palack-sugar"></div>
+        <div class="palack-viz toltes">
+          <div class="palack-hullam">
+            <svg viewBox="0 0 480 22"><path d="M0 10q30-10 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V22H0z"/></svg>
+            <svg viewBox="0 0 480 22"><path d="M0 10q30-10 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0V22H0z"/></svg>
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </div>
+      <svg class="palack-rajz" viewBox="0 0 180 300" aria-hidden="true">
+        <path d="M70 24V46C70 66 16 66 16 108V172C16 178 21 180 21 186C21 192 16 194 16 200V272Q16 296 40 296H140Q164 296 164 272V200C164 194 159 192 159 186C159 180 164 178 164 172V108C164 66 110 66 110 46V24Z"/>
+        <path class="palack-feny" d="M29 112V166M29 206V262"/>
+        <rect class="palack-kupak" x="64" y="4" width="52" height="19" rx="5"/>
+      </svg>
+      <p><strong class="mero-szazalek"></strong><span class="mero-allas"></span></p>
+    </div>
+  </template>
   <template id="program-minta">
     <li>
       <svg class="ikon"><use href="#ikon-program"/></svg>

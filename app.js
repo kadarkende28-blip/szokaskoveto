@@ -200,17 +200,19 @@ function megjelenites() {
 
 // A mérők töltése a régi szintről folyik át az újra.
 function savSzelessegek() {
-  const savok = elem("lista").querySelectorAll(".mero-toltes");
-  return new Map([...savok].map((sav) => [sav.id, sav.style.width]));
+  const savok = elem("lista").querySelectorAll(".toltes");
+  return new Map([...savok].map((sav) => [sav.id, sav.style.getPropertyValue("--kesz")]));
 }
 
 function savokMozgatasa(regiSavok) {
-  for (const sav of elem("lista").querySelectorAll(".mero-toltes")) {
-    const uj = sav.style.width;
+  for (const sav of elem("lista").querySelectorAll(".toltes")) {
+    const uj = sav.style.getPropertyValue("--kesz");
     if (!regiSavok.has(sav.id) || regiSavok.get(sav.id) === uj) continue;
-    sav.style.width = regiSavok.get(sav.id);
+    sav.style.setProperty("--kesz", regiSavok.get(sav.id));
     void sav.offsetWidth; // enélkül a böngésző nem venné észre a két külön értéket
-    sav.style.width = uj;
+    sav.style.setProperty("--kesz", uj);
+    // A palacknál ettől nyílik ki a kupak és indul el a vízsugár.
+    sav.closest("li").classList.toggle("toltodik", Number(uj) > Number(regiSavok.get(sav.id)));
   }
 }
 
@@ -252,15 +254,22 @@ function meroKeszites(feladat) {
   const allas = `${szamSzoveg(mennyi)} / ${szamSzoveg(cel)} ${egyseg}`;
   menuGombBeallitasa(kartya, feladat);
 
+  // A víz csík helyett palackot kap.
+  if (egyseg === "ml") {
+    kartya.querySelector("li").classList.add("palackos");
+    kartya.querySelector(".mero-szamok").remove();
+    kartya.querySelector(".mero-sav").replaceWith(elem("palack-minta").content.cloneNode(true));
+  }
+
   kartya.querySelector(".mero-szazalek").textContent = `${kesz}%`;
   kartya.querySelector(".mero-allas").textContent = allas;
-  const sav = kartya.querySelector(".mero-sav");
+  const sav = kartya.querySelector("[role=progressbar]");
   sav.setAttribute("aria-label", feladat.nev);
   sav.setAttribute("aria-valuenow", kesz);
   sav.setAttribute("aria-valuetext", `${kesz}%, ${allas}`);
-  const toltes = kartya.querySelector(".mero-toltes");
+  const toltes = kartya.querySelector(".toltes");
   toltes.id = `toltes-${feladat.id}`;
-  toltes.style.width = `${kesz}%`;
+  toltes.style.setProperty("--kesz", kesz);
 
   const gyors = egyseg === "ml" ? beallitasok().pohar : EGYSEGEK[egyseg].gyors;
   const gyorsGomb = kartya.querySelector(".gyors-gomb");
